@@ -1,0 +1,42 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Course List</title>
+  <style>
+    ul { list-style: none; padding: 0; width: 200px; }
+    li { padding: 8px; margin: 4px 0; background: #ddd; cursor: grab; }
+  </style>
+</head>
+<body>
+  <h3>Courses</h3>
+  <ul id="courseList">
+    <li draggable="true">HTML</li>
+    <li draggable="true">CSS</li>
+    <li draggable="true">JavaScript</li>
+    <li draggable="true">Python</li>
+    <li draggable="true">React</li>
+  </ul>
+  <p id="order"></p>
+
+  <script>
+    const list = document.getElementById('courseList');
+    let dragItem = null;
+
+    list.addEventListener('dragstart', e => dragItem = e.target);
+    list.addEventListener('dragover', e => e.preventDefault());
+    list.addEventListener('drop', e => {
+      e.preventDefault();
+      if (e.target.tagName === 'LI' && e.target !== dragItem) {
+        list.insertBefore(dragItem, e.target.nextSibling);
+        updateOrder();
+      }
+    });
+
+    function updateOrder() {
+      const items = [...list.children].map(li => li.textContent);
+      document.getElementById('order').textContent = 'New order: ' + items.join(', ');
+    }
+  </script>
+</body>
+</html>
